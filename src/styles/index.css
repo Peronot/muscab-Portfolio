@@ -1,0 +1,359 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --color-bg: #070708;
+    --color-panel: rgba(255, 255, 255, 0.045);
+    --color-panel-strong: rgba(127, 29, 29, 0.18);
+    --color-border: rgba(255, 255, 255, 0.1);
+    --color-red: #dc2626;
+    --color-red-soft: #ef4444;
+    --color-red-deep: #7f1d1d;
+    font-family:
+      Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+      sans-serif;
+    color: #ffffff;
+    background: var(--color-bg);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at 12% 8%, rgba(220, 38, 38, 0.24), transparent 28rem),
+      radial-gradient(circle at 88% 18%, rgba(127, 29, 29, 0.28), transparent 26rem),
+      linear-gradient(180deg, #09090b 0%, #0c0608 48%, #070708 100%);
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .site-shell {
+    background:
+      linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+      radial-gradient(circle at top left, rgba(220, 38, 38, 0.18), transparent 24rem),
+      #09090b;
+    background-size: 72px 72px, 72px 72px, auto, auto;
+    animation: background-shift 16s ease-in-out infinite alternate;
+  }
+
+  .nav-link {
+    position: relative;
+    padding-block: 0.4rem;
+    color: #d4d4d8;
+    transition:
+      color 220ms ease,
+      text-shadow 220ms ease;
+  }
+
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent, var(--color-red-soft), transparent);
+    opacity: 0;
+    transform: scaleX(0.35);
+    transition:
+      opacity 220ms ease,
+      transform 220ms ease;
+  }
+
+  .nav-link:hover,
+  .nav-link-active {
+    color: #ffffff;
+    text-shadow: 0 0 18px rgba(239, 68, 68, 0.45);
+  }
+
+  .nav-link:hover::after,
+  .nav-link-active::after {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+
+  .portfolio-btn {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    border: 1px solid rgba(248, 113, 113, 0.4);
+    background: linear-gradient(135deg, #dc2626, #991b1b 55%, #ef4444);
+    padding: 0.75rem 1.35rem;
+    font-size: 0.875rem;
+    font-weight: 900;
+    color: #ffffff;
+    box-shadow:
+      0 18px 36px rgba(127, 29, 29, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    transition:
+      transform 220ms ease,
+      box-shadow 220ms ease,
+      background-color 220ms ease,
+      border-color 220ms ease,
+      color 220ms ease;
+  }
+
+  .portfolio-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.32) 45%, transparent 70%);
+    opacity: 0;
+    transform: translateX(-100%);
+    transition:
+      opacity 260ms ease,
+      transform 520ms ease;
+  }
+
+  .portfolio-btn:hover {
+    border-color: rgba(248, 113, 113, 0.9);
+    box-shadow:
+      0 24px 48px rgba(220, 38, 38, 0.3),
+      0 0 0 4px rgba(220, 38, 38, 0.12),
+      inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    transform: translateY(-3px);
+  }
+
+  .portfolio-btn:hover::before {
+    opacity: 1;
+    transform: translateX(100%);
+  }
+
+  .portfolio-btn-outline {
+    background: linear-gradient(135deg, rgba(127, 29, 29, 0.28), rgba(255, 255, 255, 0.04));
+  }
+
+  .portfolio-btn-ghost {
+    border-color: rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.045);
+  }
+
+  .portfolio-card {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: 0.9rem;
+    background:
+      linear-gradient(145deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.025)),
+      linear-gradient(145deg, rgba(127, 29, 29, 0.12), transparent 52%);
+    box-shadow:
+      0 22px 50px rgba(0, 0, 0, 0.22),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    transition:
+      transform 260ms ease,
+      border-color 260ms ease,
+      box-shadow 260ms ease,
+      background-color 260ms ease;
+  }
+
+  .portfolio-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at var(--x, 50%) var(--y, 0%), rgba(239, 68, 68, 0.24), transparent 15rem),
+      linear-gradient(135deg, rgba(239, 68, 68, 0.12), transparent 45%);
+    opacity: 0;
+    transition: opacity 260ms ease;
+  }
+
+  .portfolio-card > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .portfolio-card:hover {
+    border-color: rgba(248, 113, 113, 0.62);
+    box-shadow:
+      0 28px 70px rgba(127, 29, 29, 0.3),
+      0 0 0 1px rgba(239, 68, 68, 0.12),
+      inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    transform: translateY(-6px);
+  }
+
+  .portfolio-card:hover::before {
+    opacity: 1;
+  }
+
+  .btn-pulse {
+    animation: pulse-soft 2.2s ease-in-out infinite;
+  }
+
+  .typing-title {
+    display: inline-block;
+    overflow: hidden;
+    max-width: min(100%, 24ch);
+    border-right: 3px solid #ef4444;
+    white-space: nowrap;
+    animation:
+      typing-loop 5s steps(28, end) infinite,
+      cursor-blink 760ms step-end infinite;
+  }
+
+  .contact-input {
+    width: 100%;
+    border-radius: 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.05);
+    padding: 0.95rem 1rem;
+    color: white;
+    outline: none;
+    transition:
+      border-color 200ms ease,
+      box-shadow 200ms ease;
+  }
+
+  .contact-input::placeholder {
+    color: #a1a1aa;
+  }
+
+  .contact-input:focus {
+    border-color: rgba(239, 68, 68, 0.85);
+    box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.12);
+  }
+
+  .social-icon-link {
+    position: relative;
+    display: inline-flex;
+    height: 2.8rem;
+    width: 2.8rem;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background:
+      radial-gradient(circle at 30% 20%, rgba(239, 68, 68, 0.18), transparent 52%),
+      rgba(255, 255, 255, 0.045);
+    color: #e4e4e7;
+    box-shadow:
+      0 14px 30px rgba(0, 0, 0, 0.22),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    transition:
+      transform 220ms ease,
+      color 220ms ease,
+      border-color 220ms ease,
+      background-color 220ms ease,
+      box-shadow 220ms ease;
+  }
+
+  .social-icon-link::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(220, 38, 38, 0.95), rgba(127, 29, 29, 0.85));
+    opacity: 0;
+    transition: opacity 220ms ease;
+  }
+
+  .social-icon-link svg {
+    position: relative;
+    z-index: 1;
+    transition:
+      transform 220ms ease,
+      filter 220ms ease;
+  }
+
+  .social-icon-link:hover,
+  .social-icon-link:focus-visible {
+    border-color: rgba(248, 113, 113, 0.85);
+    color: white;
+    box-shadow:
+      0 18px 42px rgba(220, 38, 38, 0.32),
+      0 0 0 4px rgba(220, 38, 38, 0.12);
+    transform: translateY(-4px);
+  }
+
+  .social-icon-link:hover::before,
+  .social-icon-link:focus-visible::before {
+    opacity: 1;
+  }
+
+  .social-icon-link:hover svg,
+  .social-icon-link:focus-visible svg {
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.45));
+    transform: scale(1.14) rotate(-6deg);
+  }
+
+  .social-icon-link:active {
+    transform: translateY(-1px) scale(0.94);
+  }
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.4);
+  }
+
+  50% {
+    box-shadow: 0 0 0 10px rgba(220, 38, 38, 0);
+  }
+}
+
+@keyframes background-shift {
+  0% {
+    background-position:
+      0 0,
+      0 0,
+      0 0,
+      0 0;
+  }
+
+  100% {
+    background-position:
+      36px 36px,
+      36px 36px,
+      24px 0,
+      0 0;
+  }
+}
+
+@keyframes typing-loop {
+  0% {
+    width: 0;
+  }
+
+  35% {
+    width: 24ch;
+  }
+
+  65% {
+    width: 24ch;
+  }
+
+  100% {
+    width: 0;
+  }
+}
+
+@keyframes cursor-blink {
+  50% {
+    border-color: transparent;
+  }
+}
